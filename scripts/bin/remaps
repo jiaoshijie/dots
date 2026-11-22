@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-ifinstalled "xcape" || exit
+# ifinstalled "xcape" || exit
 
 # This script is called on startup to remap keys.
 # Increase key speed via a rate change
@@ -11,8 +11,8 @@ setxkbmap -option ctrl:nocaps
 # setxkbmap -option ctrl:swapcaps  # Swap Left Control and Caps Lock
 
 # But when it is pressed only once, treat it as escape.
-killall xcape 2>/dev/null
-xcape -e 'Control_L=Escape'
+# killall xcape 2>/dev/null
+# xcape -e 'Control_L=Escape'
 
 # Turn off the caps lock if on since there is no longer a key for it.
 xset -q | grep "Caps Lock:\s*on" && xdotool key Caps_Lock
