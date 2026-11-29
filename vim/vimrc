@@ -17,8 +17,6 @@ nnoremap <C-f> <Nop>
 nnoremap <C-b> <Nop>
 nnoremap <Space> <Nop>
 vnoremap <Space> <Nop>
-nnoremap <leader><leader> <C-^>
-nnoremap <silent> <C-l> :nohl<cr><C-l>
 nnoremap <leader>/ /\<\><left><left>
 nnoremap <silent> Q q:
 nnoremap Y y$
@@ -161,7 +159,7 @@ silent! call mkdir(&undodir, 'p', 0700)
 set undofile
 
 " NOTE: fzf (Fuzzy Finder)
-if isdirectory('/usr/share/vim/vimfiles')  " arch linux
+if isdirectory('/usr/share/vim/vimfiles')  " void linux
   set rtp+=/usr/share/vim/vimfiles
 endif
 if isdirectory('/usr/share/doc/fzf/examples')  " ubuntu linux
@@ -281,44 +279,12 @@ catch /^Vim\%((\a\+)\)\=:E185/
   hi! link ColorColumn CursorLine
 endtry
 
-" ------------------------------------ 801 ------------------------------------
-if v:version < 801
-    finish
-endif
-
-tnoremap <Esc> <c-\><c-n>
-
 " ------------------------------------ 802 ------------------------------------
 if v:version < 802
     finish
 endif
 
-set diffopt=vertical,filler,context:3,foldcolumn:1,internal,algorithm:histogram,indent-heuristic
 set switchbuf=uselast
-
-function! s:highlight_yanked_text()
-  if v:event.operator isnot 'y'
-    return
-  endif
-  if v:event.visual == v:true
-    let l:pattern = '\v%\V'
-  else
-    let l:pos = [line("'["), col("'["), line("']"), col("']")]
-    if l:pos[0] == l:pos[2]
-      let l:pattern = printf('\v%%%dl%%%dc\_.{%d}', l:pos[0], l:pos[1], strchars(v:event.regcontents[0]))
-    else
-      let l:pattern = printf('\v%%%dl%%%dc\_.{-}%%%dl%%%dc.=', l:pos[0], l:pos[1], l:pos[2], l:pos[3])
-    endif
-  endif
-  let l:winid = win_getid()
-  let l:id = matchadd('IncSearch', l:pattern, 11)
-  call timer_start(300, {-> matchdelete(l:id, l:winid)})
-endfunction
-
-augroup JSJ_highlight_yanked_text
-  autocmd!
-  autocmd TextYankPost * call s:highlight_yanked_text()
-augroup END
 
 " ------------------------------------ 900 ------------------------------------
 if v:version < 900
