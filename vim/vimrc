@@ -147,6 +147,7 @@ else
 endif
 
 runtime ftplugin/man.vim
+set keywordprg=:Man
 
 " ------------------------------------ 703 ------------------------------------
 if v:version < 703
