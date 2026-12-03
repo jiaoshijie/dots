@@ -18,19 +18,11 @@ nnoremap <C-b> <Nop>
 nnoremap <Space> <Nop>
 vnoremap <Space> <Nop>
 nnoremap <leader>/ /\<\><left><left>
-nnoremap <silent> Q q:
 nnoremap Y y$
-nnoremap <silent> <leader>ps :setlocal spell! spelllang=en_us<CR>
 vnoremap J :m '>+1<CR>gv=gv
 vnoremap K :m '<-2<CR>gv=gv
 command! SudoWrite execute 'write !sudo tee % >/dev/null' <bar> edit!
 
-" Disable all other language support for plugins
-let g:loaded_python_provider=0
-let g:loaded_perl_provider=0
-let g:loaded_node_provider=0
-let g:loaded_ruby_provider=0
-let g:loaded_python3_provider=0
 " NOTE: netrw
 let g:netrw_banner       = 0  " disable annoying banner
 let g:netrw_browse_split = 0  " open in prior window
@@ -38,12 +30,13 @@ let g:netrw_liststyle    = 0  " tree view
 let g:netrw_keepdir      = 1
 let g:netrw_hide         = 1
 let g:netrw_list_hide    = '\(^\|\s\s\)\zs\.\S\+'
+let g:netrw_dirhistmax   = 0  " disable history (unfortunately, this also disables bookmarks)
 
 filetype plugin indent on
 syntax on
 
 set mouse=nvi
-set bs=indent,eol,start  " control the behavior of <BS> <CTRL-H> <CTRL-W> <CTRL-U>
+set backspace=indent,eol,start  " control the behavior of <BS> <CTRL-H> <CTRL-W> <CTRL-U>
 set nowrap
 set clipboard=
 set nrformats= " For <C-a> and <C-x>
@@ -55,16 +48,15 @@ set ttimeout
 set ttimeoutlen=50  " if not set <ESC> will wait timeoutlen time
 set path+=**  " expand the search dir for `gf` `:find` etc
 set lazyredraw  " when execute macros, only draw the window when the macro has been finished
-set fo-=t
-set fo-=c
+set formatoptions=qj
 set shortmess-=S
 set cursorline
-set scrolloff=6
+set scrolloff=5
 set laststatus=2
 set splitright
 set splitbelow
 set fileencodings=ucs-bom,utf-8,cp936,default,latin1  " NOTE: cp936 is a superset of gbk
-set wildignore=*.o,*.a,*.so,tags
+set wildignore=*.o,*.a,*.so,tags,GPATH,GRTAGS,GTAGS
 set nobackup
 set noswapfile
 set wildmenu  " for cmd mode completion
@@ -72,22 +64,21 @@ set completeopt=menuone  " For more details ":h ins-completion", ":h 'complete'"
 set dictionary=/usr/share/dict/words
 set complete=.,w,b
 set pumheight=15
-" NOTE: indent
+" NOTE: indentation configuration `:h 30.5`
 set autoindent
-set smartindent
-set shiftwidth=4  " set the indent width
-set tabstop=4     " A single <tab> character '\t' should take how many normal character length
-set expandtab     " When press <tab> instert space instead
-set softtabstop=4 " When expandtab is on, how many space a tab should represent
-set smarttab      " When on, a <tab> press in the begin of the line is base on `shiftwidth`, not `tabstop` or `softtabstop`
-set shiftround    " for `<<` and `>>` in normal mode
+" `tabstop` keep it with the default value
+set shiftwidth=4    " i_<C-t> i_<C-d>
+set expandtab       " use spaces
+set softtabstop=-1  " use the value of shiftwidth. controls where the <tab> stops
+set shiftround      " make << and >> respecting the value of shiftwidth
 " NOTE: search
 set ignorecase
 set smartcase
 set hlsearch
 set incsearch
+set spelllang=en_us
 
-set statusline+=%<%f\ %*%m%h%r%*\ %=\ %*%(%p%%\ %v:%l/%L%)%*
+set statusline=%<%f\ %*%m%h%r%*\ %=\ %*%(%p%%\ %v:%l/%L%)%*
 
 augroup JSJ_recover_cursor_pos
   autocmd!
@@ -217,11 +208,8 @@ function! s:statusline_hl_group()
   hi! link StatusLineTerm StatusLine
   hi! link StatusLineTermNC StatusLineNC
   hi Statusline_mode cterm=bold gui=bold guifg=#282c34 guibg=#98c379
-  hi Statusline_file cterm=NONE gui=NONE guifg=#e5c07b guibg=#2c323c
   hi Statusline_wran cterm=NONE gui=NONE guifg=#e5c07b guibg=#e06c75
-  hi Statusline_sep  cterm=NONE gui=NONE guibg=#2c323c
-  hi Statusline_type cterm=NONE gui=NONE guifg=#e5c07b guibg=#2c323c
-  hi Statusline_enc  cterm=NONE gui=NONE guifg=#d19a66 guibg=#3e4452
+  hi Statusline_enc  cterm=bold gui=bold guifg=#abb2bf guibg=#3e4452
 endfunction
 
 function! JSJ_mode_info()
@@ -252,10 +240,10 @@ function! s:statusline_style(active) abort
     setlocal statusline+=%(%v:%l/%L%)\ %*  " file position information
   else
     setlocal statusline+=%#Statusline_mode#\ %{JSJ_mode_info()}\ %*  " mode(NORMAL,INSERT,etc)
-    setlocal statusline+=%#Statusline_file#\ %<%t\ %*  " only file name
+    setlocal statusline+=\ %<%f\ %*  " only file name
     setlocal statusline+=%#Statusline_wran#%m%h%r%*  " modify,help tag,readonly
-    setlocal statusline+=%#Statusline_sep#\ %=\ %*  " Separation
-    setlocal statusline+=%#Statusline_type#%{&ft}\ %*  " filetype
+    setlocal statusline+=\ %=\ %*  " Separation
+    setlocal statusline+=%{&ft}\ %*  " filetype
     setlocal statusline+=%#Statusline_enc#\ %{&fenc!=''?&fenc:&enc}\[%{&ff}\]\ %*  " encode, fileformat
     setlocal statusline+=%#Statusline_mode#\ %p%%\ %v:%l/%L\ %*  " file position information
   endif
