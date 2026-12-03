@@ -6,7 +6,7 @@ case $- in
 esac
 
 _have() { type "$1" &>/dev/null; }
-# _have() { command -v "$1" &>/dev/null; }
+# shellcheck source=/dev/null
 _source_if() { [[ -f "$1" && -r "$1" ]] && source "$1"; }
 
 # NEOVIM PATH
@@ -149,7 +149,7 @@ __ps1() {
   if env | grep -Eq "^(http|https|all)_proxy"; then
     PS1+=" -> (${RED}P${RESET})"
   fi
-  [[ ${__last_cmd_exit_code} -ne 0 ]] && PS1+=" -> [${RED}${__last_cmd_exit_code}${RESET}]"
+  [[ ${__last_cmd_exit_code:=} -ne 0 ]] && PS1+=" -> [${RED}${__last_cmd_exit_code}${RESET}]"
   PS1+="\n${RESET}$ "
 }
 PROMPT_COMMAND='__ps1'
@@ -167,10 +167,10 @@ SetProxy() {
 } && export SetProxy
 
 export FZF_DEFAULT_OPTS="--no-mouse --height 50% --reverse --multi --info=inline"
-# ArchLinux
+# void
 _source_if '/usr/share/fzf/completion.bash'
 _source_if '/usr/share/fzf/key-bindings.bash'
-# Ubuntu
+# ubuntu
 _source_if '/usr/share/doc/fzf/examples/key-bindings.bash'
 
 # https://linuxhandbook.com/run-alias-as-sudo/
@@ -194,17 +194,16 @@ else
   alias ls='ls --color=auto --group-directories-first'
   alias ll='ls -lh --color=auto --group-directories-first'
   alias l='ls -lhA --color=auto --group-directories-first'
-  alias tree='gio tree'
 fi
 alias ldf='duf --only local'
-alias c='printf "\e[H\e[2J"'
 
 alias hexedit='hexedit --color'
+# https://www.shellcheck.net/wiki/SC2139
+# shellcheck disable=SC2139
 alias vi="$EDITOR"
 alias nlist='nmcli device wifi list'
 alias nconn='nmcli device wifi connect'
 alias nscan='nmcli device wifi rescan'
-alias pc='env | grep -E "^(http|https|all)_proxy"'
 alias a8='aria2c -x 8'
 
 alias '?'='ddg'
@@ -213,20 +212,18 @@ alias ff=fastfetch
 
 # NOTE: nightly nvim version
 export JSJ_NEOVIM_NIGHTLY_PATH="$HOME/.local/nvim-nightly"
+# shellcheck disable=SC2139
 alias nvn="$JSJ_NEOVIM_NIGHTLY_PATH/bin/nvim"
 
 # https://superuser.com/questions/758843/difference-between-global-server-session-and-window-options
 alias tmux-autorename="tmux setw -u automatic-rename"  # `-u` will set the option back to global value
-# alias tmux-autorename="tmux setw automatic-rename on"
 
 if ! shopt -oq posix; then
-  # ArchLinux,Ubuntu
+  # void,ubuntu
   _source_if '/usr/share/bash-completion/bash_completion'
-
-  # _have pandoc && . <(pandoc --bash-completion)
 fi
 
-# NOTE: this file is for the content that don't want to sync
+# NOTE: this file is for content that don't want to sync
 _source_if "$HOME/.user_custom_bashrc"
 
 _have zoxide && eval "$(zoxide init bash --cmd j)"
