@@ -5,24 +5,12 @@ ifinstalled "xdotool" || exit 1
 class_name=$(xprop -id $(xdotool getactivewindow) WM_CLASS | cut -d'"' -f4)
 
 sub=$1
+eval_string=
 
 if [[ "$class_name" == "jsj.fm.Alacritty" ]]; then
   # alacritty transparent
   path="$HOME/.config/alacritty/alacritty.toml"
   opacity_key="opacity"
-elif [[ "$class_name" == "jsj.fm.Ghostty" ]]; then
-  # ghostty transparent
-  path="$HOME/.config/ghostty/config"
-  opacity_key="background-opacity"
-  sig_ver="1.2.0"  # After ghostty version 1.2.0, We can use `kill -SIGUSR2` to reload the configuration
-
-  cur_ver="$(ghostty --version | head -n 1 | cut -d' ' -f2)"
-  max_ver="$(echo -e "$cur_ver\n$sig_ver" | sort -V | tail -n 1)"
-  if [[ "$cur_ver" == "$max_ver" ]]; then
-    eval_string="kill -SIGUSR2 $(pidof ghostty)"
-  else
-    echo -e "\e[1;32mINFO\e[0m: ghostty version \e[36m$cur_ver\e[0m, plz manually reload the configuration file."
-  fi
 else
   echo -e "\e[1;33mWARN\e[0m: Not supported terminal simulator!!!"
   exit 1
@@ -41,6 +29,6 @@ fi
 
 sed -i -e "$(printf "s/\\(^%s =\\).*/\\\\1 %s/" "$opacity_key" "$sub")" "$path"
 
-if [[ -n "$eval_string" ]]; then  # this is only for ghostty terminal
+if [[ -n "$eval_string" ]]; then
   eval "$eval_string"
 fi
