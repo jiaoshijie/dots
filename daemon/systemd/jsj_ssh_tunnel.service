@@ -9,9 +9,9 @@ StartLimitBurst=100
 # NOTE: you MUST start ssh *without!* the -f (forking) switch,
 # so that systemd can monitor it and detect when the tunnel goes down
 Type=simple
-# forward *local* port 22 to port 80 on the remote host
+# forward *local* port 22 to port 54321 on the remote host
 # https://stackoverflow.com/questions/34620776/exit-an-ssh-tunnel-without-closing-it
-ExecStart=ssh -N -R 80:127.0.0.1:22 rnode1
+ExecStart=ssh -N -R 54321:127.0.0.1:22 rnode1
 # see: https://www.freedesktop.org/software/systemd/man/systemd.service.html#TimeoutStartSec=
 TimeoutStartSec=10
 TimeoutStopSec=10
