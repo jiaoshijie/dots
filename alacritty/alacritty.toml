@@ -61,7 +61,7 @@ hide_when_typing = true
 [window]
 dynamic_padding = true
 dynamic_title = true
-opacity = 0.85
+opacity = 0.95
 # title = "Alacritty"
 
 [window.class]
