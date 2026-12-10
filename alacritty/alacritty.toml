@@ -38,22 +38,7 @@ TERM = "xterm-256color"
 
 [font]
 size = 15
-
-[font.bold]
-family = "Monaspace Xenon Var"
-style = "Bold"
-
-[font.bold_italic]
-family = "Monaspace Radon Var"
-style = "Bold Italic"
-
-[font.italic]
-family = "Monaspace Radon Var"
-style = "Italic"
-
-[font.normal]
-family = "Hack"
-style = "Regular"
+normal.family = "Hack"
 
 [mouse]
 hide_when_typing = true
