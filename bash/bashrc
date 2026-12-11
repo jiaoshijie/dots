@@ -9,6 +9,10 @@ _have() { type "$1" &>/dev/null; }
 # shellcheck source=/dev/null
 _source_if() { [[ -f "$1" && -r "$1" ]] && source "$1"; }
 
+if [[ "$TERM" == "xterm-kitty" && -n "$KITTY_WINDOW_ID" ]]; then
+    bind -x '"\C-l": printf "\e[H\e[22J"'
+fi
+
 # NEOVIM PATH
 export JSJ_NEOVIM_PATH="$HOME/.local/nvim"
 export JSJ_NEOVIM_BIN="$HOME/.local/nvim/bin/nvim"

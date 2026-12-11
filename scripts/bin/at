@@ -5,12 +5,13 @@ ifinstalled "xdotool" || exit 1
 class_name=$(xprop -id $(xdotool getactivewindow) WM_CLASS | cut -d'"' -f4)
 
 sub=$1
-eval_string=
 
 if [[ "$class_name" == "jsj.fm.Alacritty" ]]; then
-  # alacritty transparent
   path="$HOME/.config/alacritty/alacritty.toml"
   opacity_key="opacity"
+elif [[ "$class_name" == "jsj.fm.Kitty" ]]; then
+  path="$HOME/.config/kitty/kitty.conf"
+  opacity_key="background_opacity"
 else
   echo -e "\e[1;33mWARN\e[0m: Not supported terminal simulator!!!"
   exit 1
@@ -18,7 +19,7 @@ fi
 
 if ! echo "$sub" | grep -Pq "^\d\.\d+$"; then
   if grep -Eq \
-    "$(printf "(^%s =)\\s*1" "$opacity_key")" \
+    "$(printf "(^%s (=)?)\\s*1" "$opacity_key")" \
     "$path";
   then
     sub="0.95"
@@ -27,8 +28,4 @@ if ! echo "$sub" | grep -Pq "^\d\.\d+$"; then
   fi
 fi
 
-sed -i -e "$(printf "s/\\(^%s =\\).*/\\\\1 %s/" "$opacity_key" "$sub")" "$path"
-
-if [[ -n "$eval_string" ]]; then
-  eval "$eval_string"
-fi
+sed -i -e "$(printf "s/\\(^%s\\)\\( =\\)\\\\?.*/\\\\1\\\\2 %s/" "$opacity_key" "$sub")" "$path"

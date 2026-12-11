@@ -47,11 +47,10 @@ hide_when_typing = true
 dynamic_padding = true
 dynamic_title = true
 opacity = 0.95
-# title = "Alacritty"
 
 [window.class]
 general = "jsj.fm.Alacritty"
-instance = "Alacritty"
+instance = "jsj.fm.Alacritty"
 
 [window.dimensions]
 columns = 120
